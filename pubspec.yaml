@@ -1,21 +1,19 @@
 name: winc_dart_custom_lint
 description: A starting point for Dart libraries or applications.
-version: 1.0.0
+version: 1.0.1
 # repository: https://github.com/my_org/my_repo
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.10.4
 
 dependencies:
-  analyzer: ^7.3.0
+  analyzer: ^8.0.0
   analyzer_plugin: ^0.13.0
   collection: ^1.19.1
-  custom_lint_builder: ^0.7.5
-  custom_lint_visitor: 1.0.0+7.3.0
+  custom_lint_builder: ^0.8.1
+  custom_lint_visitor: ^1.0.0
   meta: ^1.16.0
 
-
 dev_dependencies:
-  lints: ^5.0.0
-  test: ^1.24.0
-
+  lints: ^6.0.0
+  test: ^1.28.0

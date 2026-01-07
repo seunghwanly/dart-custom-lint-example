@@ -1,10 +1,10 @@
 name: example
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.10.4
 
 dependencies:
   flutter:
@@ -14,7 +14,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  custom_lint: ^0.7.5
+  custom_lint: ^0.8.1
   winc_dart_custom_lint:
     path: ../
 flutter:

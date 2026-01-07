@@ -26,7 +26,7 @@ class MustDisposeRule extends clb.DartLintRule {
     clb.CustomLintContext context,
   ) {
     context.registry.addClassDeclaration((node) {
-      final isState = isStateSubClass(node.declaredElement?.thisType);
+      final isState = isStateSubClass(node.declaredFragment?.element.thisType);
 
       final presenterInstances = getPresenterInstance(node);
       if (presenterInstances.isEmpty) return;
@@ -110,7 +110,8 @@ class _AddDisposeMethodFix extends clb.DartFix {
             .map((instance) => '    ${instance.name.lexeme}.dispose();')
             .join('\n');
 
-        final code = '''
+        final code =
+            '''
 
   @override
   void dispose() {
@@ -146,7 +147,7 @@ class _AddDisposeCallFix extends clb.DartFix {
           .firstWhereOrNull(
             (m) =>
                 m.name.lexeme == 'dispose' &&
-                m.declaredElement?.hasOverride == true,
+                m.metadata.any((a) => a.name.name == 'override'),
           );
 
       if (disposeMethod == null) return;
@@ -170,10 +171,9 @@ class _AddDisposeCallFix extends clb.DartFix {
         final insertionOffset = superCall?.offset ?? block.leftBracket.end;
 
         final presenterInstances = getPresenterInstance(node);
-        final disposeStatements =
-            presenterInstances
-                .map((instance) => '    ${instance.name.lexeme}.dispose();\n')
-                .join();
+        final disposeStatements = presenterInstances
+            .map((instance) => '    ${instance.name.lexeme}.dispose();\n')
+            .join();
 
         builder.addInsertion(insertionOffset, (builder) {
           builder.write(disposeStatements);

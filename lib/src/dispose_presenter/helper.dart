@@ -37,7 +37,7 @@ Iterable<VariableDeclaration> getPresenterInstance(ClassDeclaration node) =>
     node.members
         .whereType<FieldDeclaration>()
         .expand((f) => f.fields.variables)
-        .where((v) => isPresenterSubType(v.declaredElement?.type));
+        .where((v) => isPresenterSubType(v.declaredFragment?.element.type));
 
 /// Helper Method:
 /// Check if the class has dispose method
@@ -53,8 +53,7 @@ bool? hasDisposeMethod(ClassDeclaration node) {
       .firstWhereOrNull(
         (m) =>
             m.name.lexeme == 'dispose' &&
-            m.declaredElement?.hasOverride == true,
-        // m.metadata.any((a) => a.name.name == 'override'),
+            m.metadata.any((a) => a.name.name == 'override'),
       );
 
   if (disposeMethod == null) return null;
