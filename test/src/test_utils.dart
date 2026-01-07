@@ -17,7 +17,7 @@ String createTestSource(List<String> declarations) {
 
 File createAnalysisTestFile(String content) {
   final source = parseTestSource(content);
-  final path = 'test/src/test_file.dart';
+  final path = '${Directory.current.path}/test/src/test_file.dart';
   final file = File(path);
   file.writeAsStringSync(source.toSource());
   return file;
